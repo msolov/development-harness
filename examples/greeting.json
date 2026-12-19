@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "greeting",
+  "objective": "Update the local fixture to greet the development harness.",
+  "authority": "routine",
+  "source_files": ["examples/greeting.txt"],
+  "editable_paths": ["examples/greeting.txt"],
+  "acceptance_criteria": [
+    {
+      "id": "greeting-text",
+      "description": "The file contains the exact greeting followed by a newline.",
+      "check": {
+        "kind": "file_equals",
+        "path": "examples/greeting.txt",
+        "value": "Hello, development harness!\n"
+      }
+    }
+  ]
+}

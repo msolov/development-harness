@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "REJECT",
+        "BLOCKED"
+      ]
+    },
+    "revision": {
+      "type": "string"
+    },
+    "evidence_sha256": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "reviewed_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    }
+  },
+  "required": [
+    "verdict",
+    "revision",
+    "evidence_sha256",
+    "summary",
+    "reviewed_criteria",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "criterion_id": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "requested_change": {
+          "type": "string"
+        },
+        "requires_approval": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "criterion_id",
+        "evidence",
+        "requested_change",
+        "requires_approval"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

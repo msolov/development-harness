@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "adapter": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "preflight",
+        "engineer",
+        "freeze",
+        "verification",
+        "auditor",
+        "complete"
+      ]
+    },
+    "attempt": {
+      "type": "integer"
+    },
+    "calls": {
+      "type": "integer"
+    },
+    "max_agent_calls": {
+      "type": "integer"
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "type": "integer"
+          },
+          "implementation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "audit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "attempt",
+          "implementation",
+          "revision",
+          "evidence_sha256",
+          "audit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "decision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PASS",
+        "REJECT",
+        "BLOCKED",
+        null
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "updated_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "run_id",
+    "task_id",
+    "source",
+    "adapter",
+    "phase",
+    "attempt",
+    "calls",
+    "max_agent_calls",
+    "rounds",
+    "decision",
+    "reason",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}
